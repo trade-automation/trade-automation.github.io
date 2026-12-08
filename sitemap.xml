@@ -1524,12 +1524,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://foshanffe.com/404.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://foshanffe.com/article-dual-track-ffe-sourcing-strategies.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -1608,12 +1602,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://foshanffe.com/projects/case-study-template.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://foshanffe.com/projects/case-study-usa-custom-chair-production.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -1632,21 +1620,9 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://foshanffe.com/snippets/ga4-conversion-tracking.html</loc>
+    <loc>https://foshanffe.com/projects/case-study-usa-hotel-furniture-production.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://foshanffe.com/social-drafts/social-media-content-pack.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://foshanffe.com/thank-you.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.7</priority>
   </url>
 </urlset>
