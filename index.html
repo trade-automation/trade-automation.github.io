@@ -136,6 +136,38 @@ h2{font-size:clamp(2rem,3.4vw,2.9rem);margin-bottom:18px}
 .ffe-mobile-nav a{display:block;padding:11px 4px;font-size:.92rem;color:var(--text);border-bottom:1px solid var(--line)}
 .ffe-mobile-nav a.cta{color:var(--gold);font-weight:600;border-bottom:none}
 
+/* ===== Compact language selector ===== */
+.nav-actions{display:flex;align-items:center;gap:12px;flex:none}
+.nav-language{position:relative}
+.nav-language-toggle{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:76px;min-height:40px;padding:8px 11px;background:rgba(20,26,33,.18);border:1px solid rgba(255,255,255,.34);border-radius:4px;color:#fff;font-family:inherit;font-size:.76rem;font-weight:600;letter-spacing:.06em;line-height:1;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.nav-language-toggle:hover,.nav-language.open .nav-language-toggle{color:var(--gold-soft);border-color:var(--gold);background:rgba(20,26,33,.3)}
+.nav-language-toggle:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
+.nav-language-toggle svg{width:16px;height:16px;flex:none}
+.nav-language-toggle .nav-language-chevron{width:11px;height:11px;transition:transform .2s}
+.nav-language.open .nav-language-chevron{transform:rotate(180deg)}
+.nav.scrolled .nav-language-toggle{color:var(--text);background:#fff;border-color:var(--line)}
+.nav.scrolled .nav-language-toggle:hover,.nav.scrolled .nav-language.open .nav-language-toggle{color:var(--gold);border-color:var(--gold);background:#fff}
+.nav-language-menu{position:absolute;top:calc(100% + 10px);right:0;width:190px;padding:7px;background:#fff;border:1px solid var(--line);border-radius:7px;box-shadow:0 16px 44px rgba(20,26,33,.18);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(7px);transition:opacity .18s,visibility .18s,transform .18s;z-index:1002}
+.nav-language.open .nav-language-menu{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+.nav-language-menu a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 12px;color:var(--text);border-radius:4px;font-size:.84rem;font-weight:500;text-decoration:none}
+.nav-language-menu a span{color:var(--muted);font-size:.68rem;letter-spacing:.08em}
+.nav-language-menu a:hover{background:var(--bg);color:var(--gold)}
+.nav-language-menu a[aria-current="page"]{color:var(--gold);background:var(--bg)}
+@media(max-width:1100px){
+  .nav-inner{padding:0 16px;gap:12px}
+  .nav-brand{font-size:1.3rem}
+  .nav-links{gap:16px}
+  .nav-links>a,.nav-dropdown-trigger{font-size:.78rem}
+  .nav-cta{padding:10px 14px!important}
+  .nav-actions{gap:4px}
+}
+@media(max-width:768px){
+  .nav-language-toggle{min-width:70px;min-height:38px;padding:8px 9px;gap:5px}
+  .nav-language-menu{width:180px}
+  .nav-actions .ffe-burger{margin-left:0}
+}
+@media print{.nav-language{display:none!important}}
+
 /* ===== Hero ===== */
 .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;color:#fff;overflow:hidden}
 .hero-bg{position:absolute;inset:0;background:url('images/hero-lobby.jpg') center 62%/cover no-repeat;transform:scale(1.02)}
@@ -586,7 +618,21 @@ h2{font-size:clamp(2rem,3.4vw,2.9rem);margin-bottom:18px}
                 <a href="about.html">About Us</a>
                 <a href="contact.html" class="nav-cta">Request a Quote</a>
             </div>
-            <button class="ffe-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="ffeMobileNav"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+            <div class="nav-actions">
+                <div class="nav-language">
+                    <button class="nav-language-toggle" id="siteLanguageToggle" type="button" aria-label="Select language, current language English" aria-expanded="false" aria-controls="siteLanguageMenu">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+                        <span>EN</span>
+                        <svg class="nav-language-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="nav-language-menu" id="siteLanguageMenu" aria-label="Language options">
+                        <a href="index.html" hreflang="en" lang="en" aria-current="page">English <span>EN</span></a>
+                        <a href="ar-hotel-ffe.html" hreflang="ar" lang="ar" dir="rtl">العربية <span>AR</span></a>
+                        <a href="de-hotel-ffe.html" hreflang="de" lang="de">Deutsch <span>DE</span></a>
+                    </div>
+                </div>
+                <button class="ffe-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="ffeMobileNav"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+            </div>
         </div>
     <div class="ffe-mobile-nav" id="ffeMobileNav">
       <div class="grp">Solutions</div>
@@ -609,6 +655,33 @@ h2{font-size:clamp(2rem,3.4vw,2.9rem);margin-bottom:18px}
       <a href="contact.html" class="cta">Request a Quote</a>
     </div>
     </nav>
+    <script>
+    (function(){
+      var wrapper=document.querySelector('.nav-language');
+      var toggle=document.getElementById('siteLanguageToggle');
+      if(!wrapper||!toggle)return;
+      function setOpen(open){
+        wrapper.classList.toggle('open',open);
+        toggle.setAttribute('aria-expanded',open?'true':'false');
+      }
+      toggle.addEventListener('click',function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        setOpen(!wrapper.classList.contains('open'));
+      });
+      document.addEventListener('click',function(e){
+        if(!wrapper.contains(e.target))setOpen(false);
+      });
+      document.addEventListener('keydown',function(e){
+        if(e.key==='Escape'&&wrapper.classList.contains('open')){
+          setOpen(false);
+          toggle.focus();
+        }
+      });
+      var burger=document.querySelector('.ffe-burger');
+      if(burger)burger.addEventListener('click',function(){setOpen(false);});
+    })();
+    </script>
 
     <!-- 1 · Hero -->
     <section class="hero">
