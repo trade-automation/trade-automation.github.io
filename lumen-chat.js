@@ -89,6 +89,26 @@
     var style = document.createElement('style');
     style.textContent = `
       /* Lumen Chat Widget */
+      /* Keep the standalone WhatsApp entry clear of Lumen on LTR pages. */
+      html:not([dir="rtl"]) .ffe-wa,
+      html:not([dir="rtl"]) .whatsapp-float,
+      html:not([dir="rtl"]) .wa-float {
+        inset-inline-end: 100px !important;
+      }
+      @media (max-width: 640px) {
+        html:not([dir="rtl"]) .ffe-wa,
+        html:not([dir="rtl"]) .whatsapp-float,
+        html:not([dir="rtl"]) .wa-float {
+          inset-inline-end: 92px !important;
+        }
+      }
+      /* Lumen supersedes legacy floating launchers where both are present. */
+      #float-widget,
+      #fcw-widget,
+      #ff-float-btn,
+      #ff-float-panel {
+        display: none !important;
+      }
       #lumen-fab {
         position: fixed; bottom: 24px; right: 24px; z-index: 99999;
         width: 60px; height: 60px; border-radius: 50%;
