@@ -62,6 +62,33 @@
   <style>
     html { scroll-behavior: smooth; }
     .hero-bg { background: linear-gradient(135deg, #0d1242 0%, #1a237e 50%, #283593 100%); }
+
+    /* Localized decorative hero media; not presented as a project-case photograph. */
+    .localized-hero{position:relative;overflow:hidden;isolation:isolate}
+    .localized-hero-media{position:absolute;inset:0;z-index:0;display:block;pointer-events:none}
+    .localized-hero-media img{display:block;width:100%;height:100%;object-fit:cover}
+
+    .hero-bg.localized-hero-de{background:#f3f4f6}
+    .localized-hero-de::before{
+      content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+      background:linear-gradient(90deg,rgba(244,245,246,.98) 0%,rgba(244,245,246,.92) 38%,rgba(244,245,246,.42) 65%,rgba(24,28,32,.12) 100%)
+    }
+    .localized-hero-de > .max-w-7xl{position:relative;z-index:2}
+    .localized-hero-de .localized-hero-media img{object-position:center center}
+    .localized-hero-de h1{color:#181c20}
+    .localized-hero-de h1 .text-gold{color:#6f6256}
+    .localized-hero-de p{color:#3f474f!important}
+    .localized-hero-de .localized-market-badge{background:rgba(255,255,255,.74);border-color:rgba(44,53,61,.24)}
+    .localized-hero-de .localized-market-badge .text-gold{color:#5c534a}
+    .localized-hero-de .localized-hero-primary{background:#2c353d;color:#fff}
+    .localized-hero-de .localized-hero-primary:hover{background:#181c20}
+    .localized-hero-de .localized-hero-secondary{border-color:rgba(44,53,61,.46);color:#2c353d}
+    .localized-hero-de .localized-hero-secondary:hover{border-color:#181c20;color:#181c20}
+    .localized-hero-de .grid.grid-cols-2.gap-4 > div:not(.eco-badge){background:rgba(24,28,32,.72);border-color:rgba(255,255,255,.2)}
+    @media(max-width:1023px){
+      .localized-hero-de::before{background:linear-gradient(180deg,rgba(244,245,246,.97) 0%,rgba(244,245,246,.91) 58%,rgba(244,245,246,.68) 100%)}
+      .localized-hero-de .localized-hero-media img{object-position:62% center}
+    }
     .eco-badge { background: linear-gradient(135deg, #15803d 0%, #166534 100%); }
     .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
     .service-card { transition: transform 0.3s, box-shadow 0.3s; }
@@ -358,11 +385,16 @@
   </header>
 
   <!-- Hero -->
-  <section class="hero-bg min-h-[90vh] flex items-center pt-20">
+  <section class="hero-bg localized-hero localized-hero-de min-h-[90vh] flex items-center pt-20">
+  <picture class="localized-hero-media" aria-hidden="true">
+    <source srcset="/images/hero-de-minimal-room-1344.avif" type="image/avif" />
+    <source srcset="/images/hero-de-minimal-room-1344.webp" type="image/webp" />
+    <img src="/images/hero-de-minimal-room-1344.jpg" width="1344" height="756" alt="" fetchpriority="high" decoding="async">
+  </picture>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid lg:grid-cols-2 gap-12 items-center">
       <div>
         <div class="flex flex-wrap items-center gap-3 mb-6">
-          <div class="inline-flex items-center bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-1.5">
+          <div class="localized-market-badge inline-flex items-center bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-1.5">
             <span class="text-gold text-xs font-semibold uppercase tracking-wider">🇩🇪 Deutscher Markt</span>
           </div>
           <div class="eco-badge inline-flex items-center rounded-full px-4 py-1.5">
@@ -376,8 +408,8 @@
           Maßgeschneiderte Hotelausstattung für den deutschen Markt — umweltfreundlich, REACH-konform, FSC/PEFC-zertifiziert. Vom Entwurf bis zum Container: ein Ansprechpartner, ein PO, vollständige Dokumentation.
         </p>
         <div class="flex flex-wrap gap-4">
-          <a href="/contact.html" class="inline-block bg-gold text-navy-dark px-8 py-4 rounded-lg font-bold text-base hover:bg-gold-light transition-colors">Angebot anfordern</a>
-          <a href="/projects.html" class="inline-block border border-white/30 text-white px-8 py-4 rounded-lg font-semibold text-base hover:border-gold hover:text-gold transition-colors">Projekte ansehen</a>
+          <a href="/contact.html" class="localized-hero-primary inline-block bg-gold text-navy-dark px-8 py-4 rounded-lg font-bold text-base hover:bg-gold-light transition-colors">Angebot anfordern</a>
+          <a href="/projects.html" class="localized-hero-secondary inline-block border border-white/30 text-white px-8 py-4 rounded-lg font-semibold text-base hover:border-gold hover:text-gold transition-colors">Projekte ansehen</a>
         </div>
       </div>
       <div class="grid grid-cols-2 gap-4">
